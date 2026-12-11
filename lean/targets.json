@@ -24,6 +24,30 @@
           "value": "本题考察每个有限正则双连通简单图的阶乘加权匹配数，取对数后在每个允许指标上的三阶前向差分是否恒非正。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty matching gives a count of one at size zero. The largest admissible starting index is included, and there is no admissible starting index if the matching number is below three.",
+        "correspondence": {
+          "conclusion": "The third unit forward difference is at most zero at every allowed index of every graph satisfying the hypotheses. Equality is allowed.",
+          "correspondence": "Relabeling the vertices by a finite initial segment preserves the edge sets, matching counts, graph conditions and the value of each forward difference. Restricting integer indices to the nonnegative range gives the natural-number binder.",
+          "definitions": "The Lean target uses finite simple graphs, counts unordered endpoint-disjoint edge sets, takes the largest attained matching size, and iterates the unit forward difference of the factorial-weighted natural logarithm.",
+          "hypotheses": "The graph has one common degree and is connected before and after any single vertex deletion. The starting index is a natural number with room for all three subsequent shifts up to the matching number.",
+          "reviewer": "site-review-bl_UnC6iIV7LQkY6snjzfJQd3MUjyCTCl2SePicTsmg",
+          "scope": "The target is the third order of Equation One. It has the unrestricted graph class from the original question and uses the factorial of the matching size as the only factorial weight.",
+          "source_statement": "The final paragraph of Section Four, subsection B, on page twelve asks about Equation One through fourth order. This target is its third order case with the full range from Section One on page two."
+        },
+        "dependencies": "The frozen file imports Mathlib for simple graphs, finite sets, cardinality, supremum, real logarithm and unit forward difference. The fourth order counterexample is background and is not used as a premise.",
+        "domains": "The vertex count, common degree, matching sizes and starting index are natural numbers. Matchings are unordered edge sets on the finite vertex type and logarithms and inequalities are real-valued.",
+        "evidence": {
+          "audit_sha256": "29dfc397d766acdda610aeca5ce8d30931134d748866d3dfb8dde7eeea5bf7bb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a58806ed2bfbf234d92abdea8a7d3e6d0546468cf87700f0f152ea1c358e98db"
+        },
+        "nonvacuity": "A six-vertex cycle is a finite simple graph of common degree two and remains connected after deleting any one vertex. Its alternating edges form a matching of size three, making index zero admissible.",
+        "preparer": "site-publication-14c8560d9df7c513efb33f0e6559f3096dfc2bf8",
+        "reviewer": "site-review-bl_UnC6iIV7LQkY6snjzfJQd3MUjyCTCl2SePicTsmg",
+        "source_sha256": "4dfa71eba566da3a91a21afac7df0172b5c110bd74f8cab3ba9e0a6c15949d6d",
+        "target_digest": "cb483737246242b237b5c4afa5610d297a71f3b8d6571d4f886ff40cd9021af9"
+      },
       "source": {
         "authors": [
           "Paolo Butera",
@@ -36,7 +60,7 @@
         "revision": "14c8560d9df7c513efb33f0e6559f3096dfc2bf8",
         "sha256": "4dfa71eba566da3a91a21afac7df0172b5c110bd74f8cab3ba9e0a6c15949d6d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cb483737246242b237b5c4afa5610d297a71f3b8d6571d4f886ff40cd9021af9"
     }
   }
