@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A graph with fewer than six vertices cannot support three pairwise vertex disjoint edges, so the index range is then empty.",
+      "clause": "finite-simple-graphs",
+      "conclusion": "Every qualifying graph enters the same third order inequality at each of its admissible start indices.",
+      "definitions": "SimpleGraph has symmetric adjacency and excludes loops. A vertex numbering transports any finite simple graph to Fin n.",
+      "dependencies": "Fin, SimpleGraph and the decidable adjacency instance supply the finite graph domain through Mathlib.",
+      "hypotheses": "The degree and connectivity predicates enter as hypotheses after the graph binder. Decidable adjacency is available on each finite graph.",
+      "nonvacuity": "The six vertex cycle gives a finite simple graph in the quantified domain with an admissible index.",
+      "quantifiers": "The universal binders range over every natural vertex count and every simple graph on that finite vertex set.",
+      "scope_and_credit": "Page two and Section Four specify the finite simple graph setting for the question posed by Butera, Federbush and Pernici.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The admissible index condition excludes graphs with too few matching edges even when they have a common degree.",
+      "clause": "regularity",
+      "conclusion": "The claimed third order inequality applies for every common degree attained by a qualifying graph.",
+      "definitions": "IsRegularOfDegree asserts that every vertex has the stated degree in the same graph.",
+      "dependencies": "The degree test uses the finite vertex type and decidable adjacency to obtain the usual number of neighbors.",
+      "hypotheses": "The target uses existence of a common degree as a hypothesis for each graph under consideration.",
+      "nonvacuity": "Every vertex of a six vertex cycle has degree two, so regularity can hold with an admissible index.",
+      "quantifiers": "For each graph there must exist a natural number that is its common degree across the entire vertex set.",
+      "scope_and_credit": "The graph class in the authors’ question is regular without a prescribed degree.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Conventions about tiny biconnected graphs have an empty index range because fewer than six vertices cannot support the required matching.",
+      "clause": "biconnectivity",
+      "conclusion": "A graph satisfying both conditions enters the inequality when the degree and index hypotheses also hold.",
+      "definitions": "Inducing on the complement of the singleton vertex keeps all other vertices and the edges between them.",
+      "dependencies": "Mathlib provides induced simple graphs and graph connectivity. The target combines them in the vertex deletion criterion.",
+      "hypotheses": "Both the connectivity of the original graph and connectivity under each single vertex deletion are required.",
+      "nonvacuity": "The six vertex cycle is connected, and deleting any vertex leaves a connected path.",
+      "quantifiers": "The graph must be connected and the induced complement must be connected for every choice of a vertex.",
+      "scope_and_credit": "The paper asks about biconnected graphs, and the fixed Blueprint spells out this vertex deletion criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty edge set gives the unique size zero matching. A size above half the number of vertices is impossible.",
+      "clause": "matching-count",
+      "conclusion": "Nat.card counts exactly the eligible edge sets once each and gives the dimer count used by the inequality.",
+      "definitions": "The set must have the specified cardinality, contain only graph edges, and have pairwise disjoint endpoint sets.",
+      "dependencies": "Finset, Sym2, edge set membership, pairwise disjointness and Nat.card provide the pieces of the matching count.",
+      "hypotheses": "Membership in the edge set of the simple graph enforces valid loop free edges. Pairwise disjointness is imposed on distinct set members.",
+      "nonvacuity": "The alternating edges of a six vertex cycle give a member of the size three matching family.",
+      "quantifiers": "For each natural size the subtype ranges over every finite set of unordered pairs on the vertex set.",
+      "scope_and_credit": "The paper counts configurations of indistinguishable dimers on the graph, corresponding here to unordered sets of matching edges.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The largest feasible size is attained. Taking subsets of a maximum matching realizes every smaller natural size.",
+      "clause": "matching-number",
+      "conclusion": "This maximum is the matching number that determines the last index available to the iterated difference.",
+      "definitions": "The set of feasible matching sizes contains zero and is bounded by half the number of vertices, so its natural supremum is its maximum.",
+      "dependencies": "The natural supremum is applied to feasible sizes defined using the finite cardinality of the matching family.",
+      "hypotheses": "The counting subtype contains the empty matching and each edge of a matching uses two distinct vertices.",
+      "nonvacuity": "The six vertex cycle has matching number three because its alternating edges attain the vertex count bound.",
+      "quantifiers": "The supremum ranges over all natural indices whose matching family has positive cardinality for the fixed graph.",
+      "scope_and_credit": "The greatest feasible size is the definition of matching number stated on page two of the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the matching number is below three the range is empty. At matching number three the range has exactly one start.",
+      "clause": "admissible-index",
+      "conclusion": "The inequality is required at every start in the inclusive range specified in Equation One at order three.",
+      "definitions": "A natural start index represents a nonnegative integer, and the upper inequality is equivalent to the paper’s endpoint at matching number minus three.",
+      "dependencies": "The natural index type and the inequality involving the natural matching number express the paper’s domain.",
+      "hypotheses": "The upper bound places each of the four sequence indices beginning at the start within the feasible matching sizes.",
+      "nonvacuity": "The start zero for the six vertex cycle attains the index bound with equality.",
+      "quantifiers": "Every natural start index for each qualifying graph is tested subject to its third successor being at most the matching number.",
+      "scope_and_credit": "Page two supplies every valid start for Equation One and Section Four tests all allowed starts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sequence value at zero is the logarithm of one. At the last sampled index a maximum matching supplies a positive count.",
+      "clause": "factorial-weight-and-log",
+      "conclusion": "The third difference acts on the real valued sequence with exactly the factorial weight of Equation One.",
+      "definitions": "The matching count is multiplied by the factorial of its own index, then the product is cast to the reals and its natural logarithm is taken.",
+      "dependencies": "Natural factorial, coercion to the real numbers and Real.log implement the operations on the counted objects.",
+      "hypotheses": "The start range ensures that each required count is positive. Every index factorial is positive as well.",
+      "nonvacuity": "Each index from zero through three is realized by subsets of an alternating matching of the six vertex cycle.",
+      "quantifiers": "The weighted sequence is defined on every natural matching size and the conclusion uses four consecutive values.",
+      "scope_and_credit": "Equation One on page two uses the factorial of the index inside the natural logarithm of the product.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the final allowed start the fourth sampled term is exactly the term at the matching number.",
+      "clause": "unit-forward-difference",
+      "conclusion": "Three applications have coefficients negative one, three, negative three and one in increasing index order.",
+      "definitions": "One forward difference subtracts the current value from the value at the next natural index.",
+      "dependencies": "Natural addition and real subtraction implement the unit forward difference directly in the target.",
+      "hypotheses": "Each of the required successor indices is available within the admissible range for the matching counts.",
+      "nonvacuity": "At start zero on the six vertex cycle the operator accesses exactly the four defined positive weighted counts.",
+      "quantifiers": "The local operator acts on a real valued sequence on natural indices and defines its value at each natural index.",
+      "scope_and_credit": "The unit forward difference is the operator named by the authors in Equation One and in the abstract.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at zero is allowed by the conclusion, and the final possible start is included by the index hypothesis.",
+      "clause": "third-order-nonpositivity",
+      "conclusion": "The iterated difference is at most zero. Falsifying the proposition would require a qualifying graph and start with a positive third difference.",
+      "definitions": "Three nested applications of the local unit forward difference to the log weighted sequence implement the third order operator.",
+      "dependencies": "This fragment uses the local sequence and operator defined immediately above it and the real order from Mathlib.",
+      "hypotheses": "The regularity and vertex deletion predicates determine the graph class, and the additive index bound guarantees positive log arguments.",
+      "nonvacuity": "A cycle on six vertices supplies graph and index witnesses for the hypotheses and gives a genuine instance of the inequality.",
+      "quantifiers": "For every regular biconnected finite simple graph and every admissible start, the target asserts one real inequality.",
+      "scope_and_credit": "The authors’ Equation One contains this third order case. The dossier explicitly records the residual third order violation question after the fourth order refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "246a19869e336eacaee48140c46d2a2ad2e2c96b2f210f22dd4bd2728ae4b28c",
+  "repository": "lean4human/L4H-20261211-065909-6353-ThirdDimerDifferenceOnRegularBiconnectedGraphs",
+  "reviewer_operation": "site-review-5nxuEBuQkD2DbCULKWmxJtHW6PdtkU_jGwTN908124g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section One on page two supplies Equation One, its sign and the complete index range. The final paragraph of Section Four, subsection B asks about orders two through four for regular biconnected graphs. The pinned research dossier explicitly asks whether a third order violation exists after recording the fourth order refutation. The frozen proposition is the universal nonpositivity formulation of that residual question. The nine anchored clauses cover the graph domain, both graph hypotheses, the matching count and maximum, the index range, the log weight, the forward difference and the nonpositive conclusion. The formula in Section Five for the separately posed normalized third order question has an additional factorial weight.",
+  "source_digest": "4121805c6fe34f7e8b1b5a43afc4caad8c83e8fdb89f6b84373e78e233423503",
+  "target_id": "proposition"
+}
