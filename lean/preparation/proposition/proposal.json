@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every finite regular biconnected simple graph $G$",
+      "id": "finite-simple-graphs",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All vertices of $G$ have the same degree.",
+      "id": "regularity",
+      "lean_fragment": "(∃ d : ℕ, G.IsRegularOfDegree d) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph is connected and remains connected after deletion of any one vertex.",
+      "id": "biconnectivity",
+      "lean_fragment": "(G.Connected ∧ ∀ v : Fin n, (G.induce ({v}ᶜ : Set (Fin n))).Connected) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each nonnegative integer $j$, the number $N_G(j)$ counts sets of $j$ edges of $G$ with pairwise disjoint endpoints.",
+      "id": "matching-count",
+      "lean_fragment": "    let matchingCount : ℕ → ℕ := fun j =>\n      Nat.card {M : Finset (Sym2 (Fin n)) //\n        M.card = j ∧\n        (∀ e ∈ M, e ∈ G.edgeSet) ∧\n        (M : Set (Sym2 (Fin n))).Pairwise\n          (fun e f => Disjoint e.toFinset f.toFinset)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The matching number $\\nu(G)$ is the largest size of such a set.",
+      "id": "matching-number",
+      "lean_fragment": "let matchingNumber : ℕ := sSup {j : ℕ | 0 < matchingCount j}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every integer $i$ with $0 \\le i$ and $i+3 \\le \\nu(G)$",
+      "id": "admissible-index",
+      "lean_fragment": "∀ i : ℕ, i + 3 ≤ matchingNumber →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\Delta^3\\!\\left(j \\mapsto \\log\\bigl(j!\\,N_G(j)\\bigr)\\right)(i) \\le 0$$",
+      "id": "factorial-weight-and-log",
+      "lean_fragment": "      let logWeightedCount : ℕ → ℝ := fun j =>\n        Real.log ((j.factorial * matchingCount j : ℕ) : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The operator $\\Delta$ is the unit forward difference, $(\\Delta f)(j)=f(j+1)-f(j)$, and $\\log$ is the natural logarithm.",
+      "id": "unit-forward-difference",
+      "lean_fragment": "let forwardDiff (f : ℕ → ℝ) (j : ℕ) : ℝ := f (j + 1) - f j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every finite regular biconnected simple graph $G$ and every integer $i$ with $0 \\le i$ and $i+3 \\le \\nu(G)$, does\n$$\\Delta^3\\!\\left(j \\mapsto \\log\\bigl(j!\\,N_G(j)\\bigr)\\right)(i) \\le 0$$\nhold?",
+      "id": "third-order-nonpositivity",
+      "lean_fragment": "forwardDiff (forwardDiff (forwardDiff logWeightedCount)) i ≤ 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6d9cf504823137499ec132f4c59f8cfd924eca4b",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition asks whether the third forward difference of the natural logarithm of the factorial times the matching count is nonpositive at every admissible index for every finite regular biconnected simple graph.",
+      "credit": "Paolo Butera, Paul Federbush and Mario Pernici included the third order in their original question through order four. The Omega Institute dossier separately asks about a third order violation and records the fourth order counterexample.",
+      "motivation": "The authors used forward differences of logarithms of factorially weighted matching counts to study finite graph analogues of bounds motivated by the dimer model. The third order remains an explicit question in the research dossier after the fourth order was refuted.",
+      "statement": "For every finite regular biconnected simple graph $G$ and every integer $i$ with $0 \\le i$ and $i+3 \\le \\nu(G)$, does\n$$\\Delta^3\\!\\left(j \\mapsto \\log\\bigl(j!\\,N_G(j)\\bigr)\\right)(i) \\le 0$$\nhold?",
+      "title": "The third dimer difference on regular biconnected graphs"
+    },
+    "zh": {
+      "contribution": "冻结命题询问对每个有限正则双连通简单图和每个允许起点，将各大小的匹配计数乘以相应阶乘再取自然对数，所得数列的三阶前向差分是否非正。",
+      "credit": "Paolo Butera、Paul Federbush 和 Mario Pernici 在原论文的四阶及以下合问中包含第三阶。The Omega Institute 的研究档案单独询问是否存在第三阶违例，并记录了第四阶反例。",
+      "motivation": "原作者用对数匹配数的前向差分研究受二聚体模型启发的有限图不等式。第四阶已有反例，研究档案把第三阶单独列为待解问题。",
+      "statement": "对每个有限正则双连通简单图 $G$，以及每个满足 $0 \\le i$、$i+3 \\le \\nu(G)$ 的整数 $i$，是否恒有\n$$\\Delta^3\\!\\left(j \\mapsto \\log\\bigl(j!\\,N_G(j)\\bigr)\\right)(i) \\le 0$$\n？",
+      "title": "正则双连通图的二聚体三阶差分"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-065909-6353-ThirdDimerDifferenceOnRegularBiconnectedGraphs",
+  "review_scope": {
+    "boundary_cases": "Both zero and the matching number minus three are included as start indices when a matching of size three exists. Smaller matching numbers give an empty index range. All four logarithm arguments are positive by taking subsets of a maximum matching.",
+    "correspondence": {
+      "conclusion": "Three applications of the unit forward difference to the weighted logarithmic sequence have value at most zero at the specified start index.",
+      "correspondence": "Numbering the vertices identifies any finite graph with a graph on a finite initial segment. The matching subtype, natural supremum, factorial, real logarithm and three applications of the difference operator realize the definitions in the paper.",
+      "definitions": "The formal count ranges over unordered edge sets with pairwise disjoint endpoints. The matching number is the greatest feasible size. The sequence is the natural logarithm of the matching count multiplied by the factorial of its index.",
+      "hypotheses": "The graph is finite, simple, regular and connected, and every single vertex deletion leaves a connected induced graph. The start index is nonnegative and its third successor is at most the matching number.",
+      "reviewer": "site-review-5nxuEBuQkD2DbCULKWmxJtHW6PdtkU_jGwTN908124g",
+      "scope": "This is the third order of Equation One on the entire graph class and at every admissible index. The paper attributes the joint question to Butera, Federbush and Pernici. The pinned dossier explicitly raises the residual third order question after the fourth order refutation.",
+      "source_statement": "The final paragraph of Section Four, subsection B asks whether Equation One through order four holds for every regular biconnected graph. Section One gives the complete index range. The pinned dossier separately asks whether a third order violation exists."
+    },
+    "dependencies": "Mathlib supplies finite simple graphs, finite sets, cardinality, the natural supremum, factorial and the real logarithm. The target defines its difference operator directly. The source audit concerns correspondence with the manuscript.",
+    "domains": "The graph ranges over finite undirected simple graphs of arbitrary order. Matching sizes and start indices are natural numbers. The weighted counts are cast to the real numbers before taking natural logarithms.",
+    "nonvacuity": "A six vertex cycle is regular and stays connected after deleting any vertex. Its alternating edges form a matching of size three, so zero is an admissible start index.",
+    "preparer": "site-publication-6d9cf504823137499ec132f4c59f8cfd924eca4b",
+    "reviewer": "site-review-5nxuEBuQkD2DbCULKWmxJtHW6PdtkU_jGwTN908124g",
+    "source_sha256": "4121805c6fe34f7e8b1b5a43afc4caad8c83e8fdb89f6b84373e78e233423503",
+    "target_digest": "11f947ffac84dd8761152f9b33648ee0f9ee136d97653c9dd90a799a36efe3ba"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paolo Butera",
+      "Paul Federbush",
+      "Mario Pernici"
+    ],
+    "locator": "Final paragraph of Section Four, subsection B, on page twelve of the arXiv version. Section One, on page two, gives Equation One and its full index range.",
+    "path": "README.md",
+    "prior_credit": "Paolo Butera, Paul Federbush and Mario Pernici included the third-order case in their question about the orders through four. The Omega Institute dossier identifies the third-order case as a remaining question after the fourth-order counterexample.",
+    "revision": "6d9cf504823137499ec132f4c59f8cfd924eca4b",
+    "sha256": "4121805c6fe34f7e8b1b5a43afc4caad8c83e8fdb89f6b84373e78e233423503"
+  },
+  "source_digest": "4121805c6fe34f7e8b1b5a43afc4caad8c83e8fdb89f6b84373e78e233423503",
+  "sources": {
+    "README.md": {
+      "sha256": "4121805c6fe34f7e8b1b5a43afc4caad8c83e8fdb89f6b84373e78e233423503"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    (∃ d : ℕ, G.IsRegularOfDegree d) →\n    (G.Connected ∧ ∀ v : Fin n, (G.induce ({v}ᶜ : Set (Fin n))).Connected) →\n    let matchingCount : ℕ → ℕ := fun j =>\n      Nat.card {M : Finset (Sym2 (Fin n)) //\n        M.card = j ∧\n        (∀ e ∈ M, e ∈ G.edgeSet) ∧\n        (M : Set (Sym2 (Fin n))).Pairwise\n          (fun e f => Disjoint e.toFinset f.toFinset)}\n    let matchingNumber : ℕ := sSup {j : ℕ | 0 < matchingCount j}\n    ∀ i : ℕ, i + 3 ≤ matchingNumber →\n      let logWeightedCount : ℕ → ℝ := fun j =>\n        Real.log ((j.factorial * matchingCount j : ℕ) : ℝ)\n      let forwardDiff (f : ℕ → ℝ) (j : ℕ) : ℝ := f (j + 1) - f j\n      forwardDiff (forwardDiff (forwardDiff logWeightedCount)) i ≤ 0\n",
+    "state": "preparing",
+    "target_digest": "11f947ffac84dd8761152f9b33648ee0f9ee136d97653c9dd90a799a36efe3ba"
+  },
+  "target_id": "proposition"
+}

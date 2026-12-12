@@ -24,6 +24,30 @@
           "value": "本题考察每个有限正则双连通简单图的阶乘加权匹配数，取对数后在每个允许指标上的三阶前向差分是否恒非正。"
         }
       },
+      "review": {
+        "boundary_cases": "Both zero and the matching number minus three are included as start indices when a matching of size three exists. Smaller matching numbers give an empty index range. All four logarithm arguments are positive by taking subsets of a maximum matching.",
+        "correspondence": {
+          "conclusion": "Three applications of the unit forward difference to the weighted logarithmic sequence have value at most zero at the specified start index.",
+          "correspondence": "Numbering the vertices identifies any finite graph with a graph on a finite initial segment. The matching subtype, natural supremum, factorial, real logarithm and three applications of the difference operator realize the definitions in the paper.",
+          "definitions": "The formal count ranges over unordered edge sets with pairwise disjoint endpoints. The matching number is the greatest feasible size. The sequence is the natural logarithm of the matching count multiplied by the factorial of its index.",
+          "hypotheses": "The graph is finite, simple, regular and connected, and every single vertex deletion leaves a connected induced graph. The start index is nonnegative and its third successor is at most the matching number.",
+          "reviewer": "site-review-5nxuEBuQkD2DbCULKWmxJtHW6PdtkU_jGwTN908124g",
+          "scope": "This is the third order of Equation One on the entire graph class and at every admissible index. The paper attributes the joint question to Butera, Federbush and Pernici. The pinned dossier explicitly raises the residual third order question after the fourth order refutation.",
+          "source_statement": "The final paragraph of Section Four, subsection B asks whether Equation One through order four holds for every regular biconnected graph. Section One gives the complete index range. The pinned dossier separately asks whether a third order violation exists."
+        },
+        "dependencies": "Mathlib supplies finite simple graphs, finite sets, cardinality, the natural supremum, factorial and the real logarithm. The target defines its difference operator directly. The source audit concerns correspondence with the manuscript.",
+        "domains": "The graph ranges over finite undirected simple graphs of arbitrary order. Matching sizes and start indices are natural numbers. The weighted counts are cast to the real numbers before taking natural logarithms.",
+        "evidence": {
+          "audit_sha256": "19a90bdebb6cc875570509beefb041918a14e9786472de0d87d5e80bc19a1840",
+          "owner_pull_request": 2,
+          "proposal_sha256": "246a19869e336eacaee48140c46d2a2ad2e2c96b2f210f22dd4bd2728ae4b28c"
+        },
+        "nonvacuity": "A six vertex cycle is regular and stays connected after deleting any vertex. Its alternating edges form a matching of size three, so zero is an admissible start index.",
+        "preparer": "site-publication-6d9cf504823137499ec132f4c59f8cfd924eca4b",
+        "reviewer": "site-review-5nxuEBuQkD2DbCULKWmxJtHW6PdtkU_jGwTN908124g",
+        "source_sha256": "4121805c6fe34f7e8b1b5a43afc4caad8c83e8fdb89f6b84373e78e233423503",
+        "target_digest": "11f947ffac84dd8761152f9b33648ee0f9ee136d97653c9dd90a799a36efe3ba"
+      },
       "source": {
         "authors": [
           "Paolo Butera",
@@ -36,7 +60,7 @@
         "revision": "6d9cf504823137499ec132f4c59f8cfd924eca4b",
         "sha256": "4121805c6fe34f7e8b1b5a43afc4caad8c83e8fdb89f6b84373e78e233423503"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "11f947ffac84dd8761152f9b33648ee0f9ee136d97653c9dd90a799a36efe3ba"
     }
   }
