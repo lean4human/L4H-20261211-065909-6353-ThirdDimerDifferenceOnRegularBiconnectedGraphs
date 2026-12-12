@@ -33,11 +33,11 @@
         "locator": "Final paragraph of Section Four, subsection B, on page twelve of the arXiv version. Section One, on page two, gives Equation One and its full index range.",
         "path": "README.md",
         "prior_credit": "Paolo Butera, Paul Federbush and Mario Pernici included the third-order case in their question about the orders through four. The Omega Institute dossier identifies the third-order case as a remaining question after the fourth-order counterexample.",
-        "revision": "14c8560d9df7c513efb33f0e6559f3096dfc2bf8",
-        "sha256": "4dfa71eba566da3a91a21afac7df0172b5c110bd74f8cab3ba9e0a6c15949d6d"
+        "revision": "6d9cf504823137499ec132f4c59f8cfd924eca4b",
+        "sha256": "4121805c6fe34f7e8b1b5a43afc4caad8c83e8fdb89f6b84373e78e233423503"
       },
       "state": "preparing",
-      "target_digest": "cb483737246242b237b5c4afa5610d297a71f3b8d6571d4f886ff40cd9021af9"
+      "target_digest": "11f947ffac84dd8761152f9b33648ee0f9ee136d97653c9dd90a799a36efe3ba"
     }
   }
 }
