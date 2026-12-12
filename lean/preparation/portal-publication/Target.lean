@@ -12,5 +12,7 @@ def wishpool_target_prop : Prop :=
           (fun e f => Disjoint e.toFinset f.toFinset)}
     let matchingNumber : ℕ := sSup {j : ℕ | 0 < matchingCount j}
     ∀ i : ℕ, i + 3 ≤ matchingNumber →
-      Function.iterate (fwdDiff (1 : ℕ)) 3
-        (fun j : ℕ => Real.log ((j.factorial * matchingCount j : ℕ) : ℝ)) i ≤ 0
+      let logWeightedCount : ℕ → ℝ := fun j =>
+        Real.log ((j.factorial * matchingCount j : ℕ) : ℝ)
+      let forwardDiff (f : ℕ → ℝ) (j : ℕ) : ℝ := f (j + 1) - f j
+      forwardDiff (forwardDiff (forwardDiff logWeightedCount)) i ≤ 0
